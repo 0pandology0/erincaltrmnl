@@ -63,8 +63,8 @@
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 40px;
-    height: 40px;
+    width: 60px;
+    height: 60px;
     transform: translate(-50%, -50%);
   }
   .ec-map-name { position: absolute; left: 10px; top: 10px; }
@@ -75,7 +75,7 @@
   .screen--lg .ec-card--active    { border-width: 8px; padding: 5px 15px; }
   .screen--lg .ec-tag             { padding: 3px 10px; border-width: 3px; border-radius: 9px; }
   .screen--lg .ec-map             { border-width: 3px; border-radius: 18px; }
-  .screen--lg .ec-star            { width: 64px; height: 64px; }
+  .screen--lg .ec-star            { width: 96px; height: 96px; }
   .screen--lg .ec-map-name        { left: 16px; top: 16px; }
 </style>
 
@@ -86,8 +86,8 @@
     <div class="ec-cards">
       {% for c in cards %}
       <div class="ec-card{% if c.act == 1 %} ec-card--active{% endif %}">
-        <span class="ec-ti title title--small lg:title--large font--bold">{{ c.ti }}</span>
-        <span class="ec-ad label label--small lg:label--large">{{ c.ad }}</span>
+        <span class="ec-ti title title--small lg:title--xlarge font--bold">{{ c.ti }}</span>
+        <span class="ec-ad label label--small lg:label--xlarge">{{ c.ad }}</span>
         <span class="ec-tm value value--xxsmall lg:value--small value--tnums">{{ c.tm }} &middot; {{ c.dw }} {{ c.dt }}</span>
         <div class="ec-row">
           {% if c.act == 1 %}

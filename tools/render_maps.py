@@ -11,7 +11,7 @@ clinic so the template's centred star lands on it:
 Neither is dithered: OSM's flat fills (land, blocks, roads) land cleanly on
 the four levels, and dithering them just adds noise.
 
-Both cover the same ~1.5 km of ground. The star is not drawn here; the
+The OG covers ~1.5 km of ground, the X ~850 m with labels at 2x. The star is not drawn here; the
 template overlays it so it stays crisp on both devices.
 
 Run from Pickwick when a clinic is added:  .venv/bin/python tools/render_maps.py
@@ -30,11 +30,14 @@ OUT = ROOT / "docs" / "maps"
 TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
 UA = {"User-Agent": "trmnl-map-render/1.0"}
 
-# name: (width, height, zoom) — pane size in device pixels, slightly oversized
-# so object-fit: cover can crop any side without exposing an edge
+# name: (width, height, zoom, upscale) — pane size in device pixels, slightly
+# oversized so object-fit: cover can crop any side without exposing an edge.
+# OSM labels are a fixed pixel size at every zoom, so on the X's ~227 dpi
+# panel they're unreadably small at native size: render at half size and
+# upscale 2x, which doubles the labels and shows ~850 m instead of ~1.7 km.
 VARIANTS = {
-    "og": (420, 460, 15),
-    "x": (940, 1320, 16),
+    "og": (420, 460, 15, 1),
+    "x": (940, 1320, 16, 2),
 }
 CREDIT = "© OpenStreetMap contributors"
 
@@ -73,8 +76,10 @@ def main() -> None:
     for c in clinics.values():
         if only and c["slug"] not in only:
             continue
-        for name, (w, h, z) in VARIANTS.items():
-            g = render(c["lat"], c["lon"], w, h, z)
+        for name, (w, h, z, up) in VARIANTS.items():
+            g = render(c["lat"], c["lon"], w // up, h // up, z)
+            if up > 1:
+                g = g.resize((w, h), Image.Resampling.LANCZOS)
             credit(g, 11 if name == "og" else 22)
             # Stretch the pale OSM palette so blocks and roads land on
             # different grey levels instead of all rounding to white

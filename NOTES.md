@@ -24,7 +24,8 @@
    lowercase, e.g. `"300 halket st"`. Look up lat/lon on
    openstreetmap.org (right-click → "Show address").
 2. `.venv/bin/python tools/render_maps.py <slug>` renders `<slug>-og.png`
-   (4 greys, 1x) and `<slug>-x.png` (4 greys, 2x).
+   (4 greys, 1x) and `<slug>-x.png` (4 greys, rendered at half size and
+   upscaled 2x so OSM's fixed-size labels are readable on the X).
 3. Commit and push so Pages serves the maps, then `deploy/deploy.sh` so the
    fetcher knows the address.
 
@@ -42,8 +43,11 @@ downloads the TRMNL framework into `.cache/fw/` on first run.
   1872×1404 window at scale 1. It is not 1040×780 at 1.8.
 - Lil TRMNL is the 2-bit OG (`og_plus`: `screen--ogv2 screen--2bit`). OG maps
   are shown 1:1 (`object-fit: none`) so their pixels aren't resampled.
-- The physical X may render labels in TRMNL's pixel fonts (see trmnl3layer
-  NOTES.md), so photo-check the device after layout changes.
+- A photo of Big TRMNL (the X) on 2026-12-14 matched the preview closely and
+  showed Inter throughout, not the pixel fonts trmnl3layer's NOTES describe.
+  Still photo-check the device after layout changes.
+- On the X, the time row (`lg:value--small`) is the widest line: one size up
+  (`lg:value--base`) truncates "5:00p – 7:30a (+1) · Tue Dec 15".
 
 ## Map caveat
 
