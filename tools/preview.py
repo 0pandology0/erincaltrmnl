@@ -5,7 +5,7 @@ Render template.html for the TRMNL OG and X locally and screenshot it.
 Builds payloads with fetch.build_payload from fixtures/events-dec-2026.json
 at several moments, renders the Liquid markup inside the TRMNL framework
 (cached in .cache/fw), and screenshots it with headless Chromium. The OG
-shot is thresholded to 1-bit and the X shot reduced to 16 greys to
+shot is reduced to 4 greys (2-bit OG) and the X shot reduced to 16 greys to
 approximate the panels. Maps load from docs/ instead of GitHub Pages.
 
   .venv/bin/python tools/preview.py [OUT_DIR] [scenario ...]
@@ -34,7 +34,7 @@ FW_BASE = "https://trmnl.com"
 CHROMIUM = "/Applications/Chromium.app/Contents/MacOS/Chromium"
 
 SCREENS = {
-    "og": ("screen screen--og screen--md screen--1bit screen--landscape", 800, 480, 1),
+    "og": ("screen screen--ogv2 screen--md screen--density-1x screen--2bit screen--landscape", 800, 480, 1),
     "x":  ("screen screen--v2 screen--lg screen--density-2x screen--4bit screen--landscape", 1872, 1404, 1),  # framework scales .screen by 1.8
 }
 
@@ -99,8 +99,8 @@ def shoot(html: Path, png: Path, w: int, h: int, dpr: float) -> None:
 
 def panelise(png: Path, screen: str) -> None:
     img = Image.open(png).convert("L")
-    if screen == "og":
-        img = img.point(lambda v: 255 if v >= 128 else 0)
+    if screen == "og":  # OG (2-bit): 4 greys
+        img = img.point(lambda v: round(v / 85) * 85)
     else:
         img = img.point(lambda v: round(v / 17) * 17)
     img.save(png)

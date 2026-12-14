@@ -5,8 +5,11 @@ Render the grayscale clinic maps served from GitHub Pages (docs/maps/).
 For every clinic in clinics.json this writes two PNGs, each centred on the
 clinic so the template's centred star lands on it:
 
-  <slug>-og.png  TRMNL OG pane: 1-bit, Floyd–Steinberg dithered
+  <slug>-og.png  TRMNL OG (2-bit) pane at 1x: 4 grey levels
   <slug>-x.png   TRMNL X pane at 2x density: 4 grey levels
+
+Neither is dithered: OSM's flat fills (land, blocks, roads) land cleanly on
+the four levels, and dithering them just adds noise.
 
 Both cover the same ~1.5 km of ground. The star is not drawn here; the
 template overlays it so it stays crisp on both devices.
@@ -57,13 +60,6 @@ def credit(img: Image.Image, size: int) -> None:
     d.text((x, y - box[1]), CREDIT, fill=0, font=font)
 
 
-def levels(g: Image.Image, lo: int, hi: int) -> Image.Image:
-    """Clip pale fills to white and dark ink to black before 1-bit dithering,
-    so the OG shows roads, labels and buildings instead of uniform noise."""
-    lut = [0 if v <= lo else 255 if v >= hi else (v - lo) * 255 // (hi - lo) for v in range(256)]
-    return g.point(lut)
-
-
 def quantise_4(g: Image.Image) -> Image.Image:
     pal = Image.new("P", (1, 1))
     pal.putpalette([0, 0, 0, 85, 85, 85, 170, 170, 170, 255, 255, 255] + [0] * 756)
@@ -79,15 +75,11 @@ def main() -> None:
             continue
         for name, (w, h, z) in VARIANTS.items():
             g = render(c["lat"], c["lon"], w, h, z)
-            if name == "og":
-                credit(g, 11)
-                out = levels(g, 110, 225).convert("1", dither=Image.Dither.FLOYDSTEINBERG)
-            else:
-                credit(g, 22)
-                # Stretch the pale OSM palette so blocks and roads land on
-                # different grey levels instead of all rounding to white
-                g = ImageEnhance.Contrast(ImageOps.autocontrast(g, cutoff=1)).enhance(1.6)
-                out = quantise_4(g)
+            credit(g, 11 if name == "og" else 22)
+            # Stretch the pale OSM palette so blocks and roads land on
+            # different grey levels instead of all rounding to white
+            g = ImageEnhance.Contrast(ImageOps.autocontrast(g, cutoff=1)).enhance(1.6)
+            out = quantise_4(g)
             path = OUT / f"{c['slug']}-{name}.png"
             out.save(path, optimize=True)
             print(f"[info] {path.relative_to(ROOT)} {out.size} {path.stat().st_size // 1024} KB")

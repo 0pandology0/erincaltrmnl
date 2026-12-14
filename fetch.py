@@ -37,7 +37,7 @@ import requests
 # ── Config ───────────────────────────────────────────────────────────────────
 
 WEBHOOK_UUID = os.environ.get("TRMNL_WEBHOOK_UUID", "")
-WEBHOOK_URL  = f"https://usetrmnl.com/api/custom_plugins/{WEBHOOK_UUID}"
+WEBHOOK_URL  = f"https://trmnl.com/api/custom_plugins/{WEBHOOK_UUID}"
 MAP_BASE_URL = os.environ.get("MAP_BASE_URL", "").rstrip("/")
 
 CAL_GATEWAY_URL = os.environ.get("CAL_GATEWAY_URL", "http://127.0.0.1:8765/calendar/mcp")

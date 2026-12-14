@@ -1,6 +1,6 @@
 <style>
   /* Erin's next shifts (left) and a map of the next clinic (right).
-     Base styles target the TRMNL OG (800×480, 1-bit); .screen--lg and lg:
+     Base styles target the TRMNL OG (800×480, 2-bit); .screen--lg and lg:
      modifiers adapt it for the TRMNL X. Borders and fills are solid black
      because greys dither on the X. */
 
@@ -48,8 +48,8 @@
     border-radius: 12px;
     background: #fff;
   }
-  /* OG maps are pre-dithered at panel size: show them 1:1 so the dither
-     pattern isn't resampled. X maps are 4-level grey at 2x and scale fine. */
+  /* OG maps are rendered at panel size: show them 1:1 so the 4-grey
+     pixels aren't resampled. X maps are 2x and scaled to cover the pane. */
   .ec-map img {
     position: absolute;
     inset: 0;

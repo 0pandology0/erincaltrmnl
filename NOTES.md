@@ -24,7 +24,7 @@
    lowercase, e.g. `"300 halket st"`. Look up lat/lon on
    openstreetmap.org (right-click → "Show address").
 2. `.venv/bin/python tools/render_maps.py <slug>` renders `<slug>-og.png`
-   (1-bit, dithered) and `<slug>-x.png` (4 greys, 2x).
+   (4 greys, 1x) and `<slug>-x.png` (4 greys, 2x).
 3. Commit and push so Pages serves the maps, then `deploy/deploy.sh` so the
    fetcher knows the address.
 
@@ -40,7 +40,8 @@ downloads the TRMNL framework into `.cache/fw/` on first run.
 
 - The framework scales `.screen` by `--pixel-ratio` itself, so the X shot is a
   1872×1404 window at scale 1. It is not 1040×780 at 1.8.
-- OG maps are shown 1:1 (`object-fit: none`) so the dither isn't resampled.
+- Lil TRMNL is the 2-bit OG (`og_plus`: `screen--ogv2 screen--2bit`). OG maps
+  are shown 1:1 (`object-fit: none`) so their pixels aren't resampled.
 - The physical X may render labels in TRMNL's pixel fonts (see trmnl3layer
   NOTES.md), so photo-check the device after layout changes.
 
