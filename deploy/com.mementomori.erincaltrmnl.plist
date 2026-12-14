@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Pushes Erin's work schedule to TRMNL at :12 and :42 past each hour,
+         offset from trmnl3layer's :07/:37. Install with deploy/deploy.sh. -->
+    <key>Label</key>
+    <string>com.mementomori.erincaltrmnl</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/mementomori/Services/erincaltrmnl/deploy/run.sh</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/mementomori/Services/erincaltrmnl</string>
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict><key>Minute</key><integer>12</integer></dict>
+        <dict><key>Minute</key><integer>42</integer></dict>
+    </array>
+    <key>StandardOutPath</key>
+    <string>/Users/mementomori/Library/Logs/erincaltrmnl.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/mementomori/Library/Logs/erincaltrmnl.log</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+</dict>
+</plist>

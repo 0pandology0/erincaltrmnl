@@ -1,0 +1,7 @@
+{
+  "300 halket st": {"slug": "magee", "name": "Magee", "lat": 40.4373688, "lon": -79.9612807},
+  "1400 locust st": {"slug": "mercy", "name": "UPMC Mercy", "lat": 40.4363791, "lon": -79.9854929},
+  "275 clairton blvd": {"slug": "west-mifflin", "name": "West Mifflin", "lat": 40.3377304, "lon": -79.9514518},
+  "1300 oxford dr": {"slug": "bethel-park", "name": "Bethel Park", "lat": 40.3431906, "lon": -80.0484395},
+  "969 greentree rd": {"slug": "green-tree", "name": "Green Tree", "lat": 40.4203194, "lon": -80.0450000}
+}
